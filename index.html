@@ -178,6 +178,366 @@ html, body {
 </style>
 </head>
 <body>
+
+<!-- DIZZY SPLASH — v2 -->
+<div id="dz-splash">
+  <canvas id="dz-canvas"></canvas>
+
+  <div id="dz-s1" class="dz-scene">
+    <div class="dz-pane" id="dz-pane1">
+      <p class="dz-eyebrow">IMPORTANT!</p>
+      <h1 class="dz-title">Follow my TikTok<br>or I delete Dizzy.</h1>
+      <a href="https://www.tiktok.com/@ksimmisk497" target="_blank" rel="noopener" class="dz-tt-handle">@ksimmisk497</a>
+      <button class="dz-btn dz-btn-primary" id="dz-next">Continue</button>
+    </div>
+  </div>
+
+  <div id="dz-s2" class="dz-scene dz-scene-off">
+    <div class="dz-pane" id="dz-pane2">
+      <p class="dz-eyebrow">choose your version</p>
+      <h1 class="dz-title dz-title-sm">Which Dizzy?</h1>
+      <div class="dz-choices">
+        <button class="dz-choice" id="dz-og">
+          <span class="dz-choice-label">OG</span>
+          <span class="dz-choice-desc"></span>
+        </button>
+        <button class="dz-choice dz-choice-current" id="dz-cur">
+          <span class="dz-choice-label">Current</span>
+          <span class="dz-choice-desc"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ── Root ── */
+#dz-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #05030e;
+  font-family: var(--font, system-ui, sans-serif);
+  overflow: hidden;
+}
+
+/* particle canvas */
+#dz-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── Scenes ── */
+.dz-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.dz-scene-off {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ── Pane ── */
+.dz-pane {
+  position: relative;
+  z-index: 2;
+  width: min(400px, 100%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── Slide-1 pane entrance ── */
+#dz-pane1 {
+  animation: dzRise 0.9s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes dzRise {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ── Eyebrow ── */
+.dz-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #6040a0;
+  margin: 0 0 14px;
+  animation: dzFadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.18s both;
+}
+
+/* ── Title ── */
+.dz-title {
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 800;
+  color: #f0eaff;
+  line-height: 1.18;
+  margin: 0 0 20px;
+  letter-spacing: -0.5px;
+  animation: dzFadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.26s both;
+}
+.dz-title-sm { font-size: clamp(20px, 4vw, 26px); }
+
+@keyframes dzFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── TikTok handle link ── */
+.dz-tt-handle {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #9b7cdb;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  margin-bottom: 28px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  border: 1px solid rgba(155,92,255,0.25);
+  background: rgba(155,92,255,0.07);
+  transition: color .18s, background .18s, border-color .18s;
+  animation: dzFadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.34s both;
+}
+.dz-tt-handle:hover {
+  color: #d8b4fe;
+  background: rgba(155,92,255,0.14);
+  border-color: rgba(155,92,255,0.5);
+}
+
+/* ── Primary button ── */
+.dz-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  transition: transform .15s, box-shadow .18s, opacity .15s;
+  animation: dzFadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.42s both;
+}
+.dz-btn-primary {
+  width: 100%;
+  padding: 15px 0;
+  border-radius: 14px;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  color: #fff;
+  background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 50%, #9333ea 100%);
+  box-shadow: 0 0 0 1px rgba(167,139,250,0.2), 0 8px 32px rgba(109,40,217,0.5);
+  position: relative;
+  overflow: hidden;
+}
+.dz-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.08) 100%);
+  pointer-events: none;
+}
+.dz-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(167,139,250,0.35), 0 12px 40px rgba(109,40,217,0.65);
+}
+.dz-btn-primary:active { transform: scale(0.97); opacity: 0.9; }
+
+/* ── Version choices ── */
+.dz-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+  animation: dzFadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s both;
+}
+
+.dz-choice {
+  padding: 28px 16px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(100,80,160,0.3);
+  background: rgba(255,255,255,0.02);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: inherit;
+  transition: transform .2s cubic-bezier(0.16,1,0.3,1), border-color .18s, background .18s, box-shadow .2s;
+  position: relative;
+  overflow: hidden;
+}
+.dz-choice::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.dz-choice:hover {
+  transform: translateY(-5px) scale(1.03);
+}
+.dz-choice:active { transform: scale(0.96); }
+
+/* OG — warm */
+.dz-choice:first-child {
+  border-color: rgba(180,120,40,0.35);
+}
+.dz-choice:first-child::before {
+  background: radial-gradient(ellipse at 50% 0%, rgba(251,191,36,0.12) 0%, transparent 70%);
+}
+.dz-choice:first-child:hover {
+  border-color: rgba(251,191,36,0.6);
+  box-shadow: 0 12px 40px rgba(180,120,0,0.25);
+}
+.dz-choice:first-child:hover::before { opacity: 1; }
+
+/* Current — purple */
+.dz-choice-current {
+  border-color: rgba(123,108,255,0.35) !important;
+}
+.dz-choice-current::before {
+  background: radial-gradient(ellipse at 50% 0%, rgba(123,108,255,0.14) 0%, transparent 70%) !important;
+}
+.dz-choice-current:hover {
+  border-color: rgba(167,139,250,0.65) !important;
+  box-shadow: 0 12px 40px rgba(109,40,217,0.3) !important;
+}
+.dz-choice-current:hover::before { opacity: 1; }
+
+.dz-choice-label {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.dz-choice:first-child .dz-choice-label { color: #fcd34d; }
+.dz-choice-current .dz-choice-label { color: #c4b5fd; }
+
+.dz-choice-desc {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b5880;
+  letter-spacing: 0.3px;
+}
+
+/* ── Splash exit ── */
+#dz-splash.dz-exit {
+  animation: dzExit 0.5s cubic-bezier(0.4,0,1,1) forwards;
+}
+@keyframes dzExit {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.04); pointer-events: none; }
+}
+
+/* ── Scene transitions ── */
+.dz-scene.dz-out {
+  animation: dzSceneOut 0.35s cubic-bezier(0.4,0,1,1) forwards;
+}
+.dz-scene.dz-in {
+  visibility: visible !important;
+  animation: dzSceneIn 0.5s cubic-bezier(0.16,1,0.3,1) 0.1s both;
+}
+@keyframes dzSceneOut {
+  to { opacity: 0; transform: translateX(-48px); pointer-events: none; }
+}
+@keyframes dzSceneIn {
+  from { opacity: 0; transform: translateX(48px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+</style>
+
+<script>
+(function () {
+  var KEY = 'dizzy_splash_v2';
+  if (sessionStorage.getItem(KEY)) {
+    document.getElementById('dz-splash').remove();
+    return;
+  }
+
+  var splash = document.getElementById('dz-splash');
+  var s1 = document.getElementById('dz-s1');
+  var s2 = document.getElementById('dz-s2');
+
+  /* ── Particle canvas ── */
+  (function () {
+    var c = document.getElementById('dz-canvas');
+    var ctx = c.getContext('2d');
+    var pts = [];
+    function resize() {
+      c.width = innerWidth; c.height = innerHeight;
+      pts = [];
+      var n = Math.min(55, Math.floor(innerWidth * innerHeight / 20000));
+      for (var i = 0; i < n; i++) pts.push({
+        x: Math.random() * c.width,
+        y: Math.random() * c.height,
+        vx: (Math.random() - .5) * .4,
+        vy: (Math.random() - .5) * .4,
+        r: Math.random() * 1.8 + .5,
+        a: Math.random() * .35 + .15,
+        hue: 260 + Math.random() * 40,
+        tw: Math.random() * Math.PI * 2
+      });
+    }
+    window.addEventListener('resize', resize); resize();
+    function tick() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy; p.tw += .025;
+        if (p.x < 0 || p.x > c.width) p.vx *= -1;
+        if (p.y < 0 || p.y > c.height) p.vy *= -1;
+        for (var j = i + 1; j < pts.length; j++) {
+          var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.sqrt(dx*dx + dy*dy);
+          if (d < 130) {
+            ctx.beginPath();
+            ctx.strokeStyle = 'hsla(' + p.hue + ',70%,65%,' + (.22 * (1 - d/130)).toFixed(3) + ')';
+            ctx.lineWidth = .8;
+            ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+        var tw = .6 + .4 * Math.sin(p.tw);
+        ctx.beginPath();
+        ctx.fillStyle = 'hsla(' + p.hue + ',75%,70%,' + (p.a * tw).toFixed(3) + ')';
+        ctx.arc(p.x, p.y, p.r * (.8 + .3 * tw), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  /* ── Continue: s1 -> s2 ── */
+  document.getElementById('dz-next').addEventListener('click', function () {
+    s1.classList.add('dz-out');
+    s1.addEventListener('animationend', function () {
+      s1.style.display = 'none';
+    }, { once: true });
+    s2.classList.remove('dz-scene-off');
+    s2.classList.add('dz-in');
+  });
+
+  /* ── OG ── */
+  document.getElementById('dz-og').addEventListener('click', function () {
+    sessionStorage.setItem(KEY, '1');
+    location.href = 'https://ksimmisk497.github.io/dev-b/';
+  });
+
+  /* ── Current ── */
+  document.getElementById('dz-cur').addEventListener('click', function () {
+    sessionStorage.setItem(KEY, '1');
+    splash.classList.add('dz-exit');
+    splash.addEventListener('animationend', function () { splash.remove(); }, { once: true });
+  });
+})();
+</script>
 <nav class="rail" aria-label="Main">
   <img class="rail-logo" src="favicon.png" alt="Dizzy">
   <a href="index.html" class="active" data-label="Home"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg></a>
